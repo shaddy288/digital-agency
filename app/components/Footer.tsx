@@ -20,8 +20,8 @@ export function Footer() {
     ],
 
     company: [
-      { name: "About Us", href: "#" },
-      { name: "Contact", href: "#" },
+      { name: "About Us", href: "#about", action: "link" as const },
+      { name: "Contact", href: "#", action: "modal" as const },
     ],
 
     legal: [
@@ -120,13 +120,22 @@ export function Footer() {
                   <ul className="space-y-3">
                     {navigation.company.map((item) => (
                       <li key={item.name}>
-                        <button
-                          type="button"
-                          onClick={() => setIsModalOpen(true)}
-                          className="text-left text-sm text-gray-400 transition-colors hover:text-white"
-                        >
-                          {item.name}
-                        </button>
+                        {item.action === "link" ? (
+                          <a
+                            href={item.href}
+                            className="text-left text-sm text-gray-400 transition-colors hover:text-white"
+                          >
+                            {item.name}
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setIsModalOpen(true)}
+                            className="text-left text-sm text-gray-400 transition-colors hover:text-white"
+                          >
+                            {item.name}
+                          </button>
+                        )}
                       </li>
                     ))}
                   </ul>
